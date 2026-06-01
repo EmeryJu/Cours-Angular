@@ -1,0 +1,177 @@
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="text-center mb-5">
+            <h1 class="h2 fw-bold text-dark mb-3">Créer un Compte Patient</h1>
+            <p class="text-muted">Inscrivez-vous pour accéder à nos services de rendez-vous médicaux</p>
+        </div>
+
+       
+        @if (messageSuccess) {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            {{ messageSuccess }}
+            <button type="button" class="btn-close" (click)="messageSuccess = ''"></button>
+        </div>
+        }
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="h4 fw-bold text-center mb-4">Informations Personnelles</h2>
+
+                <form [formGroup]="CreerCompteForm" (ngSubmit)="onSubmit()">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="numero" class="form-label fw-semibold">Numero Patient</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="numero" 
+                                   formControlName="numero"
+                                   placeholder="P001"
+                                   [ngClass]="{'is-invalid': isFieldInvalid('numero')}">
+                            
+                            @if (isFieldInvalid('numero')) {
+                                @if (f['numero'].errors?.['required']) {
+                                    <div class="invalid-feedback">
+                                        Le numéro patient est requis
+                                    </div>
+                                }
+                                @if (f['numero'].errors?.['minlength']) {
+                                    <div class="invalid-feedback">
+                                        Le numéro patient doit comporter au moins 3 caractères
+                                    </div>
+                                }
+                                @if (f['numero'].errors?.['pattern']) {
+                                    <div class="invalid-feedback">
+                                        Le numéro patient doit être au format P001, P002...
+                                    </div>
+                                }
+                            }
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="nom" class="form-label fw-semibold">Nom *</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="nom" 
+                                   formControlName="nom"
+                                   placeholder="Votre nom"
+                                   [ngClass]="{'is-invalid': isFieldInvalid('nom')}">
+                            
+                            @if (isFieldInvalid('nom')) {
+                                @if (f['nom'].errors?.['required']) {
+                                    <div class="invalid-feedback">
+                                        Le nom est requis
+                                    </div>
+                                }
+                                @if (f['nom'].errors?.['minlength']) {
+                                    <div class="invalid-feedback">
+                                        Le nom doit comporter au moins 2 caractères
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="prenom" class="form-label fw-semibold">Prénom *</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="prenom" 
+                                   formControlName="prenom"
+                                   placeholder="Votre prénom"
+                                   [ngClass]="{'is-invalid': isFieldInvalid('prenom')}">
+                            
+                            @if (isFieldInvalid('prenom')) {
+                                @if (f['prenom'].errors?.['required']) {
+                                    <div class="invalid-feedback">
+                                        Le prénom est requis
+                                    </div>
+                                }
+                                @if (f['prenom'].errors?.['minlength']) {
+                                    <div class="invalid-feedback">
+                                        Le prénom doit comporter au moins 2 caractères
+                                    </div>
+                                }
+                            }
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="telephone" class="form-label fw-semibold">Téléphone *</label>
+                            <input type="tel" 
+                                   class="form-control" 
+                                   id="telephone" 
+                                   formControlName="telephone"
+                                   placeholder="771234567"
+                                   [ngClass]="{'is-invalid': isFieldInvalid('telephone')}">
+                            
+                            @if (isFieldInvalid('telephone')) {
+                                @if (f['telephone'].errors?.['required']) {
+                                    <div class="invalid-feedback">
+                                        Le numéro de téléphone est requis
+                                    </div>
+                                }
+                                @if (f['telephone'].errors?.['pattern']) {
+                                    <div class="invalid-feedback">
+                                        Le numéro de téléphone doit être au format 77|76|781234567 (9 chiffres)
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <label for="adresse" class="form-label fw-semibold">Adresse *</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="adresse" 
+                                   formControlName="adresse"
+                                   placeholder="Votre adresse complète"
+                                   [ngClass]="{'is-invalid': isFieldInvalid('adresse')}">
+                            
+                            @if (isFieldInvalid('adresse')) {
+                                <div class="invalid-feedback">
+                                    L'adresse est requise
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <label for="antecedents" class="form-label fw-semibold">Maladies / Allergies</label>
+                            <textarea class="form-control" 
+                                      id="antecedents" 
+                                      formControlName="antecedents" 
+                                      rows="4"
+                                      placeholder="Listez vos maladies chroniques ou allergies connues (optionnel)"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 mt-5">
+                        <button type="submit" 
+                                class="btn btn-primary flex-grow-1" 
+                                [disabled]="CreerCompteForm.invalid">
+                            <i class="bi bi-person-plus me-2"></i>Créer mon compte
+                        </button>
+                        <button type="button" 
+                                class="btn btn-outline-secondary flex-grow-1" 
+                                (click)="resetForm()">
+                            <i class="bi bi-x-circle me-2"></i>Annuler
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-body text-center p-4">
+                <p class="mb-3">Vous avez déjà un compte ?</p>
+                <a routerLink="/public/connexion" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Se Connecter
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

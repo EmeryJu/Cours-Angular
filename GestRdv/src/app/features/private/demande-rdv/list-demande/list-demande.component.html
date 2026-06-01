@@ -1,0 +1,180 @@
+<div class="container-fluid py-4">
+    
+    @if (errorMessage) {
+    <app-alert 
+        [message]="errorMessage" 
+        type="danger" 
+        [dismissible]="true" 
+        (closed)="errorMessage = ''">
+    </app-alert>
+    }
+
+    @if (successMessage) {
+    <app-alert 
+        [message]="successMessage" 
+        type="success" 
+        [dismissible]="true" 
+        (closed)="successMessage = ''">
+    </app-alert>
+    }
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h2 fw-bold text-dark mb-2">Mes Rendez-vous</h1>
+            <p class="text-muted">Consultez toutes vos demandes de rendez-vous</p>
+        </div>
+    </div>
+
+    <div class="row mb-4 g-3">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm text-center h-100 hover-lift">
+                <div class="card-body">
+                    <div class="display-4 fw-bold text-warning mb-2">2</div>
+                    <div class="text-muted">En Attente</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm text-center h-100 hover-lift">
+                <div class="card-body">
+                    <div class="display-4 fw-bold text-success mb-2">3</div>
+                    <div class="text-muted">Acceptés</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm text-center h-100 hover-lift">
+                <div class="card-body">
+                    <div class="display-4 fw-bold text-danger mb-2">1</div>
+                    <div class="text-muted">Rejetés</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm text-center h-100 hover-lift">
+                <div class="card-body">
+                    <div class="display-4 fw-bold text-primary mb-2">6</div>
+                    <div class="text-muted">Total</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-semibold mb-0">Filtrer mes demandes</h5>
+                <a routerLink="/private/faire-demande" class="btn btn-primary d-flex align-items-center">
+                    <i class="bi bi-plus-circle me-2"></i> Nouvelle Demande
+                </a>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Statut</label>
+                    <select class="form-select"
+                            [(ngModel)]="filters.statut"
+                            (change)="onFilterStatutChange()"
+                            id="FilterStatuts">
+                        <option value="">Tous les statuts</option>
+                        <option value="En attente">En Attente</option>
+                        <option value="Acceptée">Acceptée</option>
+                        <option value="Refusée">Refusée</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Spécialité</label>
+                    <select class="form-select"
+                            [(ngModel)]="filters.specialite"
+                            (change)="onFilterSpecialiteChange()"
+                            id="FilterSpecialites">
+                        <option value="">Toutes les spécialités</option>
+                        <option value="Cardiologie">Cardiologie</option>
+                        <option value="Dermatologie">Dermatologie</option>
+                        <option value="Neurologie">Neurologie</option>
+                        <option value="Pédiatrie">Pédiatrie</option>
+                        <option value="Radiologie">Radiologie</option>
+                    </select>
+                </div>
+                <div class="col-12 text-end">
+                    <button class="btn btn-primary px-4" (click)="applyFilters()">
+                        <i class="bi bi-funnel me-2"></i> Appliquer les filtres
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="bi bi-list-check me-2"></i> Mes Demandes de RDV</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Date demandée</th>
+                            <th>Heure</th>
+                            <th>Type</th>
+                            <th>Spécialité</th>
+                            <th>Prestation</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(demande of demandeResponse?.data; track demande.id){
+                        <tr>
+                            <td><strong>DRV00{{$index + 1}}</strong></td>
+                            <td>{{ demande.dateDemande | date:'dd/MM/yyyy' }}</td>
+                            <td>{{ demande.heure }}</td>
+                            <td>Consultation</td>
+                            <td>{{ demande.specialite }}</td>
+                            <td>-</td>
+                            <td>
+                            
+                                <app-badge [statut]="demande.statut"></app-badge>
+                            </td>
+                            <td>
+                                <a [routerLink]="['/private/detail-rdv', demande.id]" 
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye me-1"></i> Voir
+                                </a>
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="8" class="text-center py-4">
+                                <div class="text-muted">
+                                    <i class="bi bi-calendar-x fs-1"></i>
+                                    <p class="mt-2">Aucune demande de rendez-vous</p>
+                                    <a routerLink="/private/faire-demande" class="btn btn-primary mt-2">
+                                        <i class="bi bi-plus-circle me-2"></i> Faire une demande
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+       
+        @if (demandeResponse && demandeResponse.pages.length > 0) {
+        <div class="card-footer bg-white">
+            <app-pagination 
+                [currentPage]="demandeResponse.currentPage"
+                [totalPages]="demandeResponse.totalPages"
+                [pages]="demandeResponse.pages"
+                (pageChange)="onPageChange($event)"
+                (previousPage)="onPreviousPage()"
+                (nextPage)="onNextPage()">
+            </app-pagination>
+        </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,121 @@
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="text-center mb-5">
+            <h1 class="h2 fw-bold text-dark mb-3">Faire une Demande de Rendez-vous</h1>
+            <p class="text-muted">Remplissez le formulaire pour demander un rendez-vous médical</p>
+        </div>
+
+    
+        @if (errorMessage) {
+        <div class="alert alert-danger">
+            {{ errorMessage }}
+        </div>
+        }
+
+    
+        @if (successMessage) {
+        <div class="alert alert-success">
+            {{ successMessage }}
+        </div>
+        }
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="h4 fw-bold text-center mb-4">Nouvelle Demande de RDV</h2>
+
+                <form #demandeForm="ngForm" (ngSubmit)="onSubmit()">
+                    <div class="row g-3">
+                
+                        <div class="col-md-6 mb-4">
+                            <label for="type" class="form-label fw-semibold">Type de Rendez-vous</label>
+                            <select id="type" name="type" class="form-select" 
+                                    [(ngModel)]="demande.type">
+                                <option value="CONSULTATION">Consultation</option>
+                                <option value="PRESTATION">Prestation</option>
+                            </select>
+                        </div>
+
+                     
+                        <div class="col-md-6 mb-4">
+                            <label for="specialite" class="form-label fw-semibold">Spécialité</label>
+                            <select id="specialite" name="specialite" class="form-select" 
+                                    [(ngModel)]="demande.specialite">
+                                <option value="Cardiologie">Cardiologie</option>
+                                <option value="Dermatologie">Dermatologie</option>
+                                <option value="Neurologie">Neurologie</option>
+                                <option value="Pédiatrie">Pédiatrie</option>
+                                <option value="Radiologie">Radiologie</option>
+                            </select>
+                        </div>
+
+                    
+                        @if (demande.type === 'PRESTATION') {
+                        <div class="col-12 mb-4">
+                            <label for="prestation" class="form-label fw-semibold">Type de Prestation</label>
+                            <select id="prestation" name="prestation" class="form-select" 
+                                    [(ngModel)]="demande.prestation">
+                                <option value="">-- Sélectionnez --</option>
+                                <option value="Radio">Radio</option>
+                                <option value="Analyse">Analyse</option>
+                                <option value="Scanner">Scanner</option>
+                            </select>
+                        </div>
+                        }
+
+                  
+                        <div class="col-md-6 mb-4">
+                            <label for="date" class="form-label fw-semibold">Date souhaitée *</label>
+                            <input type="date" id="date" name="date" class="form-control" 
+                                   [(ngModel)]="demande.date" required>
+                        </div>
+
+                    
+                        <div class="col-md-6 mb-4">
+                            <label for="heure" class="form-label fw-semibold">Heure souhaitée *</label>
+                            <input type="time" id="heure" name="heure" class="form-control" 
+                                   [(ngModel)]="demande.heure" required>
+                        </div>
+
+                 
+                        <div class="col-12 mb-4">
+                            <label for="motif" class="form-label fw-semibold">Motif de la consultation</label>
+                            <textarea id="motif" name="motif" class="form-control" rows="4"
+                                      [(ngModel)]="demande.motif"
+                                      placeholder="Décrivez brièvement la raison de votre demande de rendez-vous"></textarea>
+                        </div>
+
+             
+                        <div class="col-12 mb-4">
+                            <label for="urgence" class="form-label fw-semibold">Niveau d'urgence</label>
+                            <select id="urgence" name="urgence" class="form-select" 
+                                    [(ngModel)]="demande.urgence">
+                                <option value="normal">Normal</option>
+                                <option value="urgent">Urgent</option>
+                                <option value="tres_urgent">Très Urgent</option>
+                            </select>
+                        </div>
+
+                    
+                        <div class="col-12">
+                            <div class="d-flex gap-3 mt-4 pt-4 border-top">
+                                <button type="submit" class="btn btn-primary flex-grow-1">
+                                    Envoyer la Demande
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" (click)="resetForm()">
+                                    Réinitialiser
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3"><i class="bi bi-code me-2"></i> Aperçu des données</h5>
+                <pre class="mb-0"><code>{{ demande | json }}</code></pre>
+            </div>
+        </div>
+    </div>
+</div>

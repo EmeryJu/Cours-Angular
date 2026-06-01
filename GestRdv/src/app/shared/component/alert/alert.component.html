@@ -1,0 +1,12 @@
+<div class="alert" 
+     [ngClass]="'alert-' + type" 
+     role="alert" 
+     [class.alert-dismissible]="dismissible">
+  <strong>{{ message }}</strong>
+  <button *ngIf="dismissible" 
+          type="button" 
+          class="btn-close" 
+          (click)="closeAlert()" 
+          aria-label="Close">
+  </button>
+</div>

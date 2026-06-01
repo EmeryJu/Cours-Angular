@@ -1,0 +1,192 @@
+<div class="container-fluid py-4">
+    <div class="text-center mb-5">
+        <h1 class="h2 fw-bold text-dark mb-3">Mon Profil</h1>
+        <p class="text-muted">Gérez vos informations personnelles</p>
+    </div>
+
+    
+    @if (successMessage) {
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ successMessage }}
+        <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+    </div>
+    }
+    
+    @if (errorMessage) {
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+    </div>
+    }
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+        
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-circle me-2"></i> Photo de Profil</h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <div class="avatar-circle mx-auto bg-primary bg-opacity-10 text-primary" 
+                             style="width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-person" style="font-size: 4rem;"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold">{{ userInfo.prenom }} {{ userInfo.nom }}</h4>
+                    <p class="text-muted mb-2">{{ userInfo.email }}</p>
+                    <span class="badge bg-info">{{ userInfo.role || 'PATIENT' }}</span>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-start">
+                        <h6 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i> Informations</h6>
+                        <div class="mb-2">
+                            <small class="text-muted d-block">Membre depuis</small>
+                            <strong>Janvier 2026</strong>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted d-block">Dernière connexion</small>
+                            <strong>Aujourd'hui, 10:30</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+        
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-person-lines-fill me-2"></i> Informations Personnelles</h5>
+                    @if (!editMode) {
+                    <button class="btn btn-primary" (click)="toggleEdit()">
+                        <i class="bi bi-pencil me-2"></i> Modifier
+                    </button>
+                    }
+                </div>
+                
+                <div class="card-body">
+                    <form #profileForm="ngForm">
+                        <div class="row g-3">
+                       
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Nom *</label>
+                                @if (editMode) {
+                                <input type="text" class="form-control" 
+                                       [(ngModel)]="userInfo.nom" name="nom" required>
+                                } @else {
+                                <div class="form-control bg-light">{{ userInfo.nom }}</div>
+                                }
+                            </div>
+
+                       
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Prénom *</label>
+                                @if (editMode) {
+                                <input type="text" class="form-control" 
+                                       [(ngModel)]="userInfo.prenom" name="prenom" required>
+                                } @else {
+                                <div class="form-control bg-light">{{ userInfo.prenom }}</div>
+                                }
+                            </div>
+
+                        
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email *</label>
+                                @if (editMode) {
+                                <input type="email" class="form-control" 
+                                       [(ngModel)]="userInfo.email" name="email" required>
+                                } @else {
+                                <div class="form-control bg-light">{{ userInfo.email }}</div>
+                                }
+                            </div>
+
+                    
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Téléphone *</label>
+                                @if (editMode) {
+                                <input type="tel" class="form-control" 
+                                       [(ngModel)]="userInfo.telephone" name="telephone" required>
+                                } @else {
+                                <div class="form-control bg-light">{{ userInfo.telephone }}</div>
+                                }
+                            </div>
+
+                           
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Date de naissance</label>
+                                @if (editMode) {
+                                <input type="date" class="form-control" 
+                                       [(ngModel)]="userInfo.dateNaissance" name="dateNaissance">
+                                } @else {
+                                <div class="form-control bg-light">{{ userInfo.dateNaissance }}</div>
+                                }
+                            </div>
+
+                        
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Adresse</label>
+                                @if (editMode) {
+                                <input type="text" class="form-control" 
+                                       [(ngModel)]="userInfo.adresse" name="adresse">
+                                } @else {
+                                <div class="form-control bg-light">{{ userInfo.adresse || 'Non renseigné' }}</div>
+                                }
+                            </div>
+
+                        
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Ville</label>
+                                @if (editMode) {
+                                <input type="text" class="form-control" 
+                                       [(ngModel)]="userInfo.ville" name="ville">
+                                } @else {
+                                <div class="form-control bg-light">{{ userInfo.ville || 'Non renseigné' }}</div>
+                                }
+                            </div>
+
+                        </div>
+
+                        
+                        @if (editMode) {
+                        <div class="d-flex gap-3 mt-5 pt-4 border-top">
+                            <button type="button" class="btn btn-primary flex-grow-1" 
+                                    (click)="saveProfile()" [disabled]="isLoading">
+                                @if (isLoading) {
+                                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                Sauvegarde...
+                                } @else {
+                                <i class="bi bi-check-circle me-2"></i> Enregistrer
+                                }
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary flex-grow-1" 
+                                    (click)="cancelEdit()">
+                                <i class="bi bi-x-circle me-2"></i> Annuler
+                            </button>
+                        </div>
+                        }
+                    </form>
+                </div>
+            </div>
+
+            
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="bi bi-shield-lock me-2"></i> Sécurité</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-3">Mot de passe</h6>
+                            <p class="text-muted mb-4">Mettez à jour votre mot de passe régulièrement</p>
+                            <button class="btn btn-outline-primary">
+                                <i class="bi bi-key me-2"></i> Changer le mot de passe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
